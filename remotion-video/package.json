@@ -1,0 +1,28 @@
+{
+  "name": "remotion-video",
+  "version": "1.0.0",
+  "description": "",
+  "remotion": {
+    "entryPoint": "src/index.ts"
+  },
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts AIVideoPromo out/AIVideoPromo.mp4",
+    "build": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/renderer": "^4.0.447",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "remotion": "^4.0.447"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.447",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^6.0.2"
+  }
+}
