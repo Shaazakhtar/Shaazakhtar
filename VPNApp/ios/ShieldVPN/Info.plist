@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>ShieldVPN</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.shieldvpn.app</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+
+    <!-- Privacy Descriptions -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>ShieldVPN needs local network access to establish VPN connections to servers on your local network.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>ShieldVPN uses Face ID to securely authenticate you and protect your VPN settings.</string>
+
+    <!-- Background Modes -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>network-authentication</string>
+    </array>
+
+    <!-- Network Extension entitlements required -->
+    <!-- These go in the .entitlements file, not Info.plist -->
+
+    <!-- App Transport Security - Enforce TLS -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSAllowsLocalNetworking</key>
+        <false/>
+    </dict>
+
+    <!-- iTunes export compliance -->
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
+
+    <!-- VPN icon for iOS VPN settings -->
+    <key>VPNIconAsset</key>
+    <string>VPNIcon</string>
+
+    <key>UILaunchStoryboardName</key>
+    <string>SplashScreen</string>
+    <key>UIRequiresFullScreen</key>
+    <true/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+</dict>
+</plist>
