@@ -16,6 +16,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { store, persistor } from './src/store/store';
 import AppNavigator from './src/navigation/AppNavigator';
 import { Colors } from './src/constants/theme';
+import { AdService } from './src/services/AdService';
 
 // Prevent splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
@@ -32,6 +33,9 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
+    // Initialize Google Mobile Ads SDK + GDPR consent
+    AdService.initialize();
+
     // Slight delay for smoother splash transition
     setTimeout(() => {
       SplashScreen.hideAsync();

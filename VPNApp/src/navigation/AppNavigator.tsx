@@ -13,6 +13,7 @@ import HomeScreen from '../screens/HomeScreen';
 import ServersScreen from '../screens/ServersScreen';
 import SubscriptionScreen from '../screens/SubscriptionScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import SponsorsScreen from '../screens/SponsorsScreen';
 
 // Navigation types
 export type RootStackParamList = {
@@ -26,6 +27,7 @@ export type RootStackParamList = {
 export type MainTabParamList = {
   Home: undefined;
   Servers: undefined;
+  Sponsors: undefined;
   Subscription: undefined;
   Settings: undefined;
 };
@@ -149,6 +151,15 @@ function MainTabs() {
         options={{
           tabBarIcon: ({ focused }) => (
             <TabIcon icon="🌍" label="Servers" focused={focused} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Sponsors"
+        component={SponsorsScreen}
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon="🤝" label="Deals" focused={focused} />
           ),
         }}
       />

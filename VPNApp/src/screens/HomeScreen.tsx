@@ -14,6 +14,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../constants/theme';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
+import AdBanner from '../components/AdBanner';
+import RewardedAdButton from '../components/RewardedAdButton';
+import { AdService } from '../services/AdService';
 import {
   connectVPN,
   disconnectVPN,
@@ -119,6 +122,10 @@ export default function HomeScreen({ navigation }: Props) {
   const handleConnectToggle = async () => {
     if (status === 'connected' || status === 'connecting') {
       await dispatch(disconnectVPN());
+      // Show interstitial ad to free users after disconnect
+      if (!isPremium) {
+        await AdService.showInterstitial(false);
+      }
     } else if (status === 'disconnected' || status === 'error') {
       if (selectedServer) {
         await dispatch(connectVPN(selectedServer));
@@ -400,6 +407,17 @@ export default function HomeScreen({ navigation }: Props) {
               </View>
             </View>
 
+            {/* Rewarded Ad — earn bandwidth for free users */}
+            {!isPremium && (
+              <View style={styles.rewardedAdSection}>
+                <RewardedAdButton
+                  onRewarded={(type, amount) => {
+                    console.log(`[Home] Reward earned: ${type} x${amount}`);
+                  }}
+                />
+              </View>
+            )}
+
             {/* Premium Upsell (for free users) */}
             {!isPremium && (
               <TouchableOpacity
@@ -425,6 +443,9 @@ export default function HomeScreen({ navigation }: Props) {
                 </LinearGradient>
               </TouchableOpacity>
             )}
+
+            {/* AdMob Banner — bottom of scroll, free users only */}
+            <AdBanner style={styles.adBannerSection} />
 
             <View style={{ height: Spacing.xxxl }} />
 
@@ -743,5 +764,17 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
     fontSize: Typography.size.sm,
     fontWeight: Typography.weight.bold,
+  },
+  rewardedAdSection: {
+    marginHorizontal: Spacing.xl,
+    marginBottom: Spacing.md,
+  },
+  adBannerSection: {
+    marginHorizontal: Spacing.xl,
+    marginBottom: Spacing.sm,
+    borderRadius: BorderRadius.lg,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
 });
