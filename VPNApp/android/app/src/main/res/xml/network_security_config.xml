@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ShieldVPN - Android Network Security Configuration
+  - Enforces TLS for all connections
+  - Enables certificate pinning for VPN API servers
+  - Blocks cleartext HTTP
+-->
+<network-security-config>
+
+    <!-- Block all cleartext (HTTP) traffic -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Certificate pinning for ShieldVPN API -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.shieldvpn.com</domain>
+        <domain includeSubdomains="true">shieldvpn.com</domain>
+        <pin-set expiration="2026-01-01">
+            <!-- Primary pin: SHA-256 of certificate's SubjectPublicKeyInfo -->
+            <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            <!-- Backup pin -->
+            <pin digest="SHA-256">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=</pin>
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- VPN server endpoints -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">shieldvpn.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- Custom CA for WireGuard server certificates (production) -->
+            <!-- <certificates src="@raw/shieldvpn_ca" /> -->
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Debug builds only - remove in production -->
+    <!-- <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides> -->
+
+</network-security-config>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ShieldVPN iOS Entitlements
+  Required capabilities:
+  - Personal VPN (NEVPNManager)
+  - Packet Tunnel Provider (WireGuard)
+  - In-App Purchases
+  - Push Notifications
+  - Keychain Access Groups
+-->
+<plist version="1.0">
+<dict>
+    <!-- VPN Capabilities -->
+    <key>com.apple.developer.networking.networkextension</key>
+    <array>
+        <string>personal-vpn</string>
+        <string>packet-tunnel-provider</string>
+    </array>
+
+    <!-- In-App Purchases (for subscriptions) -->
+    <key>com.apple.developer.in-app-payments</key>
+    <array>
+        <string>merchant.com.shieldvpn.app</string>
+    </array>
+
+    <!-- Keychain Sharing (for VPN credentials) -->
+    <key>keychain-access-groups</key>
+    <array>
+        <string>$(AppIdentifierPrefix)com.shieldvpn.app</string>
+    </array>
+
+    <!-- Push Notifications -->
+    <key>aps-environment</key>
+    <string>production</string>
+
+    <!-- App Groups (share data between app and extension) -->
+    <key>com.apple.security.application-groups</key>
+    <array>
+        <string>group.com.shieldvpn.app</string>
+    </array>
+</dict>
+</plist>
