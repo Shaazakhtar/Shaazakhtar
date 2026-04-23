@@ -92,9 +92,10 @@ final class VideoGenerationService {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("2024-11-06", forHTTPHeaderField: "X-Runway-Version")
 
+        // gen3a (non-turbo) produces higher-resolution, higher-quality output
         let body: [String: Any] = [
             "promptText": prompt,
-            "model": "gen3a_turbo",
+            "model": "gen3a",
             "duration": duration,
             "ratio": aspectRatio.rawValue
         ]
@@ -138,11 +139,14 @@ final class VideoGenerationService {
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
+        // width/height set to 1024 for high-resolution output
         let body: [String: Any] = [
             "text_prompts": [["text": prompt, "weight": 1.0]],
             "cfg_scale": 2.5,
             "motion_bucket_id": 40,
-            "seconds": duration
+            "seconds": duration,
+            "width": 1024,
+            "height": 576
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
