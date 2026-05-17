@@ -18,7 +18,7 @@ enum VideoProvider: String, CaseIterable, Identifiable {
     var description: String {
         switch self {
         case .runwayML:
-            return "Gen-3 Alpha Turbo — High-quality cinematic video from text"
+            return "Gen-3 Alpha — High-resolution cinematic video from text"
         case .stabilityAI:
             return "Stable Video Diffusion — Fast text-to-video generation"
         case .pika:

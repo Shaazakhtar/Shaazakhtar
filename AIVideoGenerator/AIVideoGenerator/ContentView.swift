@@ -22,6 +22,13 @@ struct ContentView: View {
             }
 
             NavigationStack {
+                ReelView()
+            }
+            .tabItem {
+                Label("Reels", systemImage: "film.stack")
+            }
+
+            NavigationStack {
                 SettingsView()
                     .navigationTitle("Settings")
                     .navigationBarTitleDisplayMode(.large)
